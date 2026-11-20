@@ -12,9 +12,15 @@ function getCookie(name: string): string | null {
 }
 
 // Interceptor de Request: inyecta el token Bearer si existe en cookie o storage
+// Interceptor de Request: inyecta el token Bearer si existe en cookie o storage
 api.interceptors.request.use((config) => {
   if (typeof window !== "undefined") {
-    const token = localStorage.getItem("token") || localStorage.getItem("accessToken");
+    const token =
+      localStorage.getItem("token") ||
+      localStorage.getItem("accessToken") ||
+      getCookie("token") ||
+      getCookie("accessToken");
+
     if (token) {
       config.headers["Authorization"] = `Bearer ${token}`;
     }

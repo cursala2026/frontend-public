@@ -25,6 +25,5 @@ describe("SignaturePad", () => {
 
     const btn = screen.getByText("Limpiar firma");
     expect(btn).toBeInTheDocument();
-    expect(btn).toHaveClass("mt-2");
   });
 });

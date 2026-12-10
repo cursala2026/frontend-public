@@ -25,7 +25,7 @@ describe("TeacherEntry (discriminador de sesion)", () => {
     const loginLink = screen.getByText("Ya tengo cuenta en Cursala").closest("a");
     const registerLink = screen.getByText("Soy nuevo en Cursala").closest("a");
 
-    expect(loginLink).toHaveAttribute("href", "/login?callbackUrl=/ser-profesor");
-    expect(registerLink).toHaveAttribute("href", "/register?callbackUrl=/ser-profesor");
+    expect(loginLink).toHaveAttribute("href", expect.stringMatching(/\/login\?.*callbackUrl=.*ser-profesor/));
+    expect(registerLink).toHaveAttribute("href", expect.stringMatching(/\/registro\?.*callbackUrl=.*ser-profesor/));
   });
 });

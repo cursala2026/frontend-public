@@ -32,6 +32,12 @@ const nextConfig = {
         port: '',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'via.placeholder.com',
+        port: '',
+        pathname: '/**',
+      }
     ],
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
@@ -105,6 +111,11 @@ const nextConfig = {
       {
         source: '/api/courses',
         destination: '/api/courses/bot', // Apunta al endpoint exclusivo del bot
+      },
+      // redirigir /api/v1/* al backend real en localhost:8081
+      {
+        source: '/api/v1/:path*',
+        destination: 'http://localhost:8081/api/v1/:path*',
       },
     ]
   },

@@ -1,5 +1,3 @@
-  {/* Preconnect para Bunny CDN */}
-  <link rel="preconnect" href="https://cursala.b-cdn.net" crossOrigin="anonymous" />
 import "@/css/style.css";
 import type { Metadata } from "next";
 import Script from "next/script";
@@ -16,13 +14,19 @@ const titillium = Titillium_Web({
 
 // Función para generar CSP condicional
 const getCSP = () => {
-  const baseCSP = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https: blob:; connect-src 'self' https://cloudflareinsights.com https://cloudflareinsights.com/cdn-cgi/rum";
+  const baseCSP =
+    "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com https://connect.facebook.net; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https: blob:; connect-src 'self' https://cloudflareinsights.com https://cloudflareinsights.com/cdn-cgi/rum";
 
-  // Permitir hosts adicionales para `connect-src` configurados vía variable de entorno
-  // Ejemplo: NEXT_PUBLIC_CSP_CONNECT_SRC="http://localhost:8080 https://api.example.com"
-  const extraConnect = process.env.NEXT_PUBLIC_CSP_CONNECT_SRC ? ` ${process.env.NEXT_PUBLIC_CSP_CONNECT_SRC}` : '';
+  const devConnect =
+    process.env.NODE_ENV === "development"
+      ? " http://localhost:8081 http://127.0.0.1:8081"
+      : "";
 
-  return `${baseCSP}${extraConnect}; frame-src 'self';`;
+  const extraConnect = process.env.NEXT_PUBLIC_CSP_CONNECT_SRC
+    ? ` ${process.env.NEXT_PUBLIC_CSP_CONNECT_SRC}`
+    : "";
+
+  return `${baseCSP}${devConnect}${extraConnect}; frame-src 'self';`;
 };
 
 // Metadata global por defecto
@@ -87,10 +91,11 @@ export default function RootLayout({
   return (
     <html lang="es" className={`scroll-smooth ${titillium.variable}`} data-scroll-behavior="smooth">  
       <head>
-        <meta charSet="utf-8" />
+        {/* Preconnect para Bunny CDN */}
+        <link rel="preconnect" href="https://cursala.b-cdn.net" crossOrigin="anonymous" />
         {/* Content Security Policy básica */}
         <meta httpEquiv="Content-Security-Policy" content={getCSP()} />
-      </head>
+        </head>
       <body suppressHydrationWarning={true} className="front">
         <RootLayoutClient> 
           {children}
